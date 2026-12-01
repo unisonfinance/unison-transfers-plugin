@@ -24,10 +24,12 @@ GST included.
    - Say the price is for a weekday daytime trip when no date or time was given, and that nights (00:00–05:00),
      weekends and public holidays can cost more.
    - Say the final price is shown in the booking form before payment.
-4. **Offer the next step:** "Book this trip" (the `links.book` URL). For more than 7 passengers, several stops,
-   hourly hire, weddings or events use `get_quote_request_link` instead (see `group-event-and-hourly-transport`).
-5. **When the traveller says book it:** call `get_booking_link` with every detail collected so far and give them the
-   link and the summary to enter. Nothing is booked or paid inside the chat.
+4. **Offer the next step, every time:** end with "Shall I send this booking request to Unison Transfers for you?"
+   and mention the "Book this trip" link (`links.book`) as the other way. For several stops, hourly hire, weddings
+   or events use `get_quote_request_link` instead (see `group-event-and-hourly-transport`).
+5. **When the traveller says yes or "book it":** follow the `send-booking-request` skill: collect name, email and
+   mobile, show a summary, and call `send_booking_request` only after they confirm. If that tool is not available,
+   call `get_booking_link` with every detail collected so far and give them the link. Nothing is paid inside the chat.
 
 ## Status handling
 
@@ -35,7 +37,7 @@ GST included.
 |---|---|
 | `ok` | Prices and booking link. |
 | `estimate_only` | A starting price for the area; the exact price is in the booking form or by quote. |
-| `needs_quote` | Group or luggage too large for one vehicle: give the quote request link. |
+| `needs_quote` | Group or luggage too large for one vehicle. If the result has a guide price for two vehicles, give it as a guide, then offer to send the request or give the quote request link. |
 | `nsw_to_nsw` | The operator cannot carry trips that start and end in NSW (licence). Trips from NSW into Queensland are fine. Do not suggest workarounds. |
 | `outside_area` | Not served; say so plainly. |
 | `unknown_place` | Ask for a suburb, hotel or airport name. |
@@ -51,7 +53,7 @@ GST included.
 ## Do not
 
 - Do not invent prices, drive times or availability; use the tool result.
-- Do not take card details or personal details in the chat; booking happens on the website.
+- Do not take card details in the chat. Take a name, email and mobile only to send a booking request the traveller asked for.
 - Do not describe prices as per person.
 
 The places priced directly are listed in `references/coverage.md`. For anywhere else in the region, price the

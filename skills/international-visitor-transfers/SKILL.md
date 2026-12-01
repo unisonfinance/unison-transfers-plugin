@@ -41,3 +41,8 @@ should come (in local time), and what happens when they land.
   sources.
 - Do not promise flight-delay outcomes beyond the free waiting time stated.
 - Never quote a trip that starts and ends in New South Wales; the tools refuse it under the operator's licence.
+
+## Next step
+
+After the price, ask "Shall I send this booking request to Unison Transfers for you?" and, on a yes, follow the
+`send-booking-request` skill (name, email and mobile, a summary, then `send_booking_request` after the traveller confirms).

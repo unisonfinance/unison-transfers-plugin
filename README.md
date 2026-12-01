@@ -11,10 +11,12 @@ Nothing is booked or paid in the chat. No sign-in is needed.
 
 ## What is inside
 
-- `.mcp.json` / `mcp.json`: the Unison Transfers MCP server, `https://mcp.unisontransfers.com.au/mcp` (no authentication,
-  read-only): `get_transfer_quote`, `plan_airport_transfer`, `find_transfer_routes`, `get_transfer_prices`,
-  `get_booking_link`, `get_quote_request_link`, `get_service_info`, plus a quote card (MCP Apps).
-- `skills/`: six skills
+- `.mcp.json` / `mcp.json`: the Unison Transfers MCP server, `https://mcp.unisontransfers.com.au/mcp` (no authentication):
+  `get_transfer_quote`, `plan_airport_transfer`, `find_transfer_routes`, `get_transfer_prices`, `get_booking_link`,
+  `get_quote_request_link`, `get_service_info` (all read-only), `send_booking_request` (sends the trip and the
+  traveller's name, email and mobile to Unison Transfers after the traveller confirms), plus a quote card (MCP Apps).
+- `skills/`: seven skills
+  - `send-booking-request`: send the booking request from the chat after the traveller confirms
   - `private-transfer-quote`: price and book a transfer between two places
   - `flight-pickup-planner`: pickup time from a flight, arrivals and departures
   - `cruise-terminal-transfers`: to and from the Brisbane International Cruise Terminal

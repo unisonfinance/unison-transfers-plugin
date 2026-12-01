@@ -32,4 +32,4 @@ form; nothing is charged until they accept the quote.
 ## Do not
 
 - Do not promise a price, vehicle availability or a reply time for quotes.
-- Do not collect personal or payment details in the chat; the form does that.
+- Do not collect payment details in the chat. For these trips the quote request form collects the contact details.

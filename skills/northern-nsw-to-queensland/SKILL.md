@@ -30,3 +30,8 @@ trip or routing through Queensland.
 
 - Do not quote NSW-to-NSW trips under any wording.
 - Do not invent drive times; the tool returns them.
+
+## Next step
+
+After the price, ask "Shall I send this booking request to Unison Transfers for you?" and, on a yes, follow the
+`send-booking-request` skill (name, email and mobile, a summary, then `send_booking_request` after the traveller confirms).

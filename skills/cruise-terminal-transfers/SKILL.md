@@ -32,3 +32,8 @@ fine because it ends in Queensland. A trip between two NSW places is not availab
 ## Do not
 
 - Do not invent ship times, terminal opening times or check-in rules; refer the traveller to their cruise line.
+
+## Next step
+
+After the price, ask "Shall I send this booking request to Unison Transfers for you?" and, on a yes, follow the
+`send-booking-request` skill (name, email and mobile, a summary, then `send_booking_request` after the traveller confirms).

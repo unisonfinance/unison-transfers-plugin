@@ -1,8 +1,8 @@
 {
   "name": "unison-transfers",
   "displayName": "Unison Transfers",
-  "version": "2.2.0",
-  "description": "Prices, routes and booking links for private airport, cruise terminal and chauffeur transfers across Brisbane, the Gold Coast, the Sunshine Coast, Noosa, Toowoomba, Byron Bay and Northern NSW, Australia, with approximate prices in your own currency for visitors from overseas.",
+  "version": "2.3.1",
+  "description": "Prices, routes and booking requests for private airport, cruise terminal and chauffeur transfers across Brisbane, the Gold Coast, the Sunshine Coast, Noosa, Toowoomba, Byron Bay and Northern NSW, Australia. Get a fixed price per vehicle, plan the pickup from your flight, see the price in your own currency, and send the booking request from the chat.",
   "author": {
     "name": "Brazaustra Pty Ltd",
     "email": "bookings@unisontransfers.com.au",

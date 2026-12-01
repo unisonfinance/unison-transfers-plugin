@@ -32,3 +32,8 @@ description: Plan an airport transfer around a flight in South East Queensland o
 - Do not look up live flight status or promise a flight is on time.
 - Do not change the airline's check-in advice; present it as general guidance.
 - Do not quote a price the tool did not return.
+
+## Next step
+
+After the price, ask "Shall I send this booking request to Unison Transfers for you?" and, on a yes, follow the
+`send-booking-request` skill (name, email and mobile, a summary, then `send_booking_request` after the traveller confirms).

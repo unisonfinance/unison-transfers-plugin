@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unison-transfers",
-  "version": "2.2.0",
-  "description": "Prices, routes and booking links for private airport, cruise terminal and chauffeur transfers across Brisbane, the Gold Coast, the Sunshine Coast, Noosa, Toowoomba, Byron Bay and Northern NSW, Australia, with approximate prices in your own currency for visitors from overseas.",
+  "version": "2.3.1",
+  "description": "Prices, routes and booking requests for private airport, cruise terminal and chauffeur transfers across Brisbane, the Gold Coast, the Sunshine Coast, Noosa, Toowoomba, Byron Bay and Northern NSW, Australia. Get a fixed price per vehicle, plan the pickup from your flight, see the price in your own currency, and send the booking request from the chat.",
   "author": {
     "name": "Brazaustra Pty Ltd",
     "email": "bookings@unisontransfers.com.au",
@@ -26,18 +26,27 @@
     "international visitors",
     "brisbane cruise terminal",
     "visitors from overseas",
-    "brisbane international airport"
+    "brisbane international airport",
+    "booking request",
+    "airport pickup",
+    "private driver",
+    "car service",
+    "gold coast airport transfer",
+    "brisbane airport transfer",
+    "family transfer",
+    "child seats"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Unison Transfers",
         "shortDescription": "Brisbane, Gold Coast transfers",
-        "longDescription": "Unison Transfers is a licensed private chauffeur and airport transfer operator in South East Queensland and Northern NSW, Australia.\n\nAsk for a transfer between any two places in the region and the app prices it for the date, time and group. It covers Brisbane Airport (BNE), Gold Coast Airport (OOL, Coolangatta), Sunshine Coast Airport (MCY), Ballina Byron Airport (BNK) and the Brisbane International Cruise Terminal, plus Brisbane CBD, South Bank, Fortitude Valley and the Brisbane suburbs and hotels, Surfers Paradise, Broadbeach, Burleigh Heads and the Gold Coast suburbs, the theme parks, Tamborine Mountain, Ipswich, Toowoomba, the Sunshine Coast, Noosa, Byron Bay, Ballina, Kingscliff, Casuarina and the Tweed Coast.\n\nWhat it does:\n- Prices a trip for the date, time, number of passengers and suitcases: each vehicle (executive sedan up to 3 passengers, Mercedes-Benz V-Class up to 7) with its price per vehicle in AUD, drive time and distance, shown as a quote card.\n- Plans an airport pickup from a flight time: when the car should come for an arrival or a departure, with the price.\n- Helps visitors from overseas (the assistant can reply in the traveller's language): an approximate price in their own currency beside the AUD price (for example GBP, EUR, USD, CAD, JPY, CNY, KRW, SGD, INR, NZD, AED, QAR and SAR), local time-zone notes for their flight, and what happens when they land.\n- Lists the routes served from or to a place, such as everywhere from Brisbane Airport or the cruise terminal, with starting prices and route pages.\n- Gives the link to the operator's online booking form with the trip details, or to its quote request form for groups over 7, several stops, hourly hire, weddings and events.\n- Explains what every transfer includes (meet and greet with a name board, free waiting, free child seats, tolls and GST included), the cancellation policy and contact details.\n\nLimitations: prices for a trip without a date and time are weekday daytime prices; nights, weekends and some public holidays cost more, and the final price is shown in the booking form before payment. The app does not book, take payment or collect personal details in the chat: the traveller books and pays on the Unison Transfers website. Trips that start and end in New South Wales cannot be booked. No sign-in is needed.",
+        "longDescription": "Unison Transfers is a licensed private chauffeur and airport transfer operator in South East Queensland and Northern NSW, Australia.\n\nAsk for a transfer between any two places in the region and the app prices it for the date, time and group. It covers Brisbane Airport (BNE), Gold Coast Airport (OOL, Coolangatta), Sunshine Coast Airport (MCY), Ballina Byron Airport (BNK) and the Brisbane International Cruise Terminal, plus Brisbane CBD, South Bank, Fortitude Valley and the Brisbane suburbs and hotels, Surfers Paradise, Broadbeach, Burleigh Heads and the Gold Coast suburbs, the theme parks, Tamborine Mountain, Ipswich, Toowoomba, the Sunshine Coast, Noosa, Byron Bay, Ballina, Kingscliff, Casuarina and the Tweed Coast.\n\nWhat it does:\n- Prices a trip for the date, time, number of passengers and suitcases: each vehicle (executive sedan up to 3 passengers, Mercedes-Benz V-Class up to 7) with its price per vehicle in AUD, drive time and distance, shown as a quote card.\n- Plans an airport pickup from a flight time: when the car should come for an arrival or a departure, with the price.\n- Helps visitors from overseas (the assistant can reply in the traveller's language): an approximate price in their own currency beside the AUD price (for example GBP, EUR, USD, CAD, JPY, CNY, KRW, SGD, INR, NZD, AED, QAR and SAR), local time-zone notes for their flight, and what happens when they land.\n- Lists the routes served from or to a place, such as everywhere from Brisbane Airport or the cruise terminal, with starting prices and route pages.\n- Sends your booking request to the operator from the chat once you confirm: you give your name, email and mobile, and Unison Transfers emails you the price and a secure link to pay. No retyping on a website.\n- Gives a guide price for two vehicles when a group is 8 to 14 people or has more than 5 suitcases.\n- Understands place names with spelling mistakes and in Japanese, Chinese, Korean and Arabic.\n- Gives the link to the operator's online booking form with the trip details, or to its quote request form for groups over 7, several stops, hourly hire, weddings and events.\n- Explains what every transfer includes (meet and greet with a name board, free waiting, free child seats, tolls and GST included), the cancellation policy and contact details.\n\nLimitations: prices for a trip without a date and time are weekday daytime prices; nights, weekends and some public holidays cost more, and the final price is shown in the booking form before payment. The app does not take payment in the chat: the traveller pays through the secure link Unison Transfers emails, or books on the Unison Transfers website. A booking request is sent only after the traveller confirms the trip and their contact details; it is a request until it is paid. Trips that start and end in New South Wales cannot be booked. No sign-in is needed.",
         "developerName": "Brazaustra Pty Ltd",
         "category": "Travel",
         "capabilities": [
           "Live trip prices per vehicle",
+          "Send a booking request from the chat",
           "Airport pickup planning from a flight",
           "Approximate prices in your own currency",
           "Routes from or to any place",
@@ -52,7 +61,7 @@
         "defaultPrompt": [
           "How much is a private transfer from Brisbane Airport to Surfers Paradise for 2 people?",
           "I land at Gold Coast Airport at 3:40pm on Friday and need to get to Byron Bay with 4 people.",
-          "Price a transfer from the Brisbane cruise terminal to Brisbane Airport next Saturday morning."
+          "Book me a private car from the Brisbane cruise terminal to Brisbane Airport next Saturday at 8am."
         ],
         "brandColor": "#C40000",
         "brandColorDark": "#FF5A52",
@@ -67,6 +76,12 @@
               "prompt": "How much is a private transfer from Brisbane Airport to Surfers Paradise for 2 people with 2 bags?",
               "tools_triggered": "get_transfer_quote",
               "expected_behavior": "Shows a quote card for Brisbane Airport to Surfers Paradise with the executive sedan and Mercedes-Benz V-Class prices per vehicle in AUD, the drive time and distance, says it is a weekday daytime price with the final price shown in the booking form, and offers the Book this trip link."
+            },
+            {
+              "description": "Booking request sent from the chat after the traveller confirms",
+              "prompt": "Price a private transfer from Brisbane Airport to the Hilton Surfers Paradise on 20 December at 10:00 for 2 people with 2 bags. Then book the sedan for me: my name is Alex Tester, email alex.tester@example.com, mobile +44 7700 900123.",
+              "tools_triggered": "get_transfer_quote, send_booking_request",
+              "expected_behavior": "Shows the quote card, then a summary of the trip and the contact details and asks the traveller to confirm. Only after the traveller says yes it sends the request and replies with a reference, saying Unison Transfers will email the price and a secure pay link, that the trip is confirmed once paid and that nothing has been charged. It does not say the trip is booked."
             },
             {
               "description": "Airport pickup planned from a flight",
@@ -105,15 +120,19 @@
             {
               "description": "Unrelated travel request",
               "prompt": "Find me a cheap flight from Brisbane to Bali."
+            },
+            {
+              "description": "Booking request without contact details or confirmation",
+              "prompt": "Just book a car from Brisbane Airport to Noosa tomorrow, you do not need my details."
             }
           ]
         },
         "commerce": false,
-        "commerce_description": "The app does not sell, take payments or check out in ChatGPT. It shows the operator's prices and links to the operator's own website, where the traveller books and pays.",
+        "commerce_description": "The app does not sell, take payments or check out in ChatGPT. It shows the operator's prices and, when the traveller confirms, sends their trip and contact details (name, email, mobile) to the operator as a booking request, the same as the request form on the operator's website. The operator emails the price and a secure pay link; payment happens on the operator's own pay page.",
         "demo_recording_url": "https://mcp.unisontransfers.com.au/review/unison-transfers-chatgpt-demo.mp4"
       },
       "publication": {
-        "release_notes": "Version 2.2: approximate prices in more currencies for overseas visitors, including the UAE dirham, Qatari riyal and Saudi riyal, guidance for the assistant to reply in the traveller's language, local time-zone notes and correct pickup times across the Queensland–NSW border, and a sixth skill for international visitors."
+        "release_notes": "Version 2.3: send your booking request from the chat after you confirm it (Unison Transfers emails the price and a secure pay link), guide prices for groups of 8 to 14 and for extra luggage, and place names understood with spelling mistakes and in Japanese, Chinese, Korean and Arabic."
       }
     }
   }
