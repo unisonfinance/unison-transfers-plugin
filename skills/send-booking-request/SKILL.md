@@ -42,3 +42,5 @@ traveller the price and a secure link to pay. Nothing is booked or charged in th
 - Do not send the same trip twice. If the traveller changes a detail after sending, tell them to reply to the
   Unison Transfers email or call 0401 605 940.
 - Groups of more than 13, several stops, hourly hire, weddings and events: use `get_quote_request_link` instead.
+
+The places served are listed in `references/coverage.md`.
